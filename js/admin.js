@@ -73,6 +73,7 @@
     { k: 'statement', label: 'Statement paragraph', type: 'area', max: 400 },
     { k: 'marquee', label: 'Scrolling product strip', type: 'lines', hint: 'One product per row.' },
     { k: 'steps', label: 'How we work', type: 'pairs', hint: 'One step per line, written as Title: what happens.' },
+    { k: 'facts', label: 'Before you order', type: 'pairs', hint: 'One per line, written as Label: answer. Example: Minimum order: 25 pieces per style' },
     { k: 'contact.whatsapp', label: 'WhatsApp number', type: 'text', max: 24, hint: 'Digits with country code, for example 971589152235.' },
     { k: 'contact.phone1', label: 'Main phone, as shown', type: 'text', max: 40 },
     { k: 'contact.phone2', label: 'Second phone, as shown', type: 'text', max: 40 },
@@ -350,7 +351,7 @@
     };
     const head = ['Date', 'Status', 'Name', 'Company', 'Phone', 'Email', 'Sector', 'Need', 'Items', 'Details', 'Notes'];
     const rows = state.enquiries.filter(matches).map((e) => [
-      when(e.createdAt), e.status, e.name, e.company, e.phone, e.email, e.sector, e.need,
+      when(e.createdAt), e.status, e.ask, e.name, e.company, e.phone, e.email, e.sector, e.need,
       e.items.map((x) => (x.qty ? x.qty + ' x ' : '') + x.name).join('; '), e.details, e.notes
     ]);
     return [head].concat(rows).map((r) => r.map(cell).join(',')).join('\r\n');
@@ -364,7 +365,7 @@
     const body = h('div', { class: 'adm-form' },
       h('div', { class: 'adm-kvs' },
         line('Received', when(e.createdAt)), line('Name', e.name), line('Company', e.company),
-        line('Phone', e.phone), line('Email', e.email), line('Sector', e.sector), line('Need', e.need)),
+        line('Request', e.ask), line('Phone', e.phone), line('Email', e.email), line('Sector', e.sector), line('Need', e.need)),
       e.items.length ? h('div', { class: 'adm-field' }, h('p', { class: 'adm-label', text: 'Items requested' }),
         h('ul', { class: 'adm-items' }, e.items.map((x) => h('li', null, h('b', { text: x.qty || '-' }), h('span', { text: x.name }), h('i', { text: x.kind }))))) : null,
       e.details ? h('div', { class: 'adm-field' }, h('p', { class: 'adm-label', text: 'Details' }), h('p', { class: 'adm-details', text: e.details })) : null,
@@ -429,7 +430,7 @@
       box.append(h('div', { class: 'adm-row adm-enq' },
         h('div', { class: 'adm-row-text' },
           h('b', { text: e.name + (e.company ? ' · ' + e.company : '') }),
-          h('span', { text: [when(e.createdAt), e.sector, e.items.length ? e.items.length + (e.items.length === 1 ? ' item' : ' items') + (pieces ? ', ' + pieces.toLocaleString('en') + ' pieces' : '') : e.need].filter(Boolean).join(' · ') })),
+          h('span', { text: [when(e.createdAt), e.ask === 'Samples' ? 'Samples request' : '', e.sector, e.items.length ? e.items.length + (e.items.length === 1 ? ' item' : ' items') + (pieces ? ', ' + pieces.toLocaleString('en') + ' pieces' : '') : e.need].filter(Boolean).join(' · ') })),
         h('div', { class: 'adm-actions' }, status,
           h('button', { type: 'button', class: 'adm-btn', text: 'Open', onclick: () => openEnquiry(e) }))));
     });

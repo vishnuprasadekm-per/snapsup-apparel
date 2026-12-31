@@ -243,6 +243,60 @@
 </section>
 
 <!-- ============ part: linen ============ -->
+<!-- ============ part: logo-preview (runs in the visitor's browser, nothing is uploaded) ============ -->
+<section class="section" id="logo" data-part="logo-preview">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">Try it with your brand</p>
+      <h2>See your logo on the uniform.</h2>
+      <p>Choose your logo file and a garment for a quick mock-up. It is a visual guide only; final placement, size and method are confirmed with your quote.</p>
+    </div>
+    <div class="logo-lab" data-reveal>
+      <figure class="logo-stage" id="logo-stage">
+        <img id="logo-garment" src="assets/chef.jpg" alt="Chef jacket" width="893" height="868" loading="lazy">
+        <img class="logo-mark" id="logo-mark" alt="Your logo on the garment" hidden>
+        <span class="logo-mark logo-ghost" id="logo-ghost" aria-hidden="true">Your logo</span>
+      </figure>
+      <div class="logo-controls">
+        <div class="field">
+          <label for="logo-file">Your logo (PNG, JPEG, WebP or SVG)</label>
+          <input id="logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+          <p class="form-note" id="logo-note" role="status">A PNG with a transparent background works best. Your logo stays on your device; nothing is uploaded.</p>
+        </div>
+        <div class="field">
+          <label for="logo-on">Garment</label>
+          <select id="logo-on">
+            <option value="chef">Chef jacket</option>
+            <option value="scrubs">Scrub suit</option>
+            <option value="security">Security shirt</option>
+            <option value="workwear">Coverall</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="logo-side">Placement</label>
+          <select id="logo-side">
+            <option value="left">Left chest</option>
+            <option value="right">Right chest</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="logo-tone">Logo colour</label>
+          <select id="logo-tone">
+            <option value="original">As supplied</option>
+            <option value="white">White</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="logo-size">Size</label>
+          <input id="logo-size" type="range" min="8" max="26" value="15">
+        </div>
+        <button class="btn btn-navy" type="button" id="logo-add">Add logo branding to my enquiry <span class="arr" aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="linen" data-part="linen">
   <div class="wrap linen-grid">
     <div class="linen-photos" id="linen-photos" aria-hidden="true">
@@ -345,6 +399,24 @@
   </div>
 </section>
 
+<!-- ============ part: order (minimum order, lead time, samples; edited in the admin) ============ -->
+<section class="section section-paper" id="order" data-part="order">
+  <div class="wrap why-grid">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">Before you order</p>
+      <h2>The answers buyers ask for first.</h2>
+      <p>Not ready for a full quote? Ask for samples and judge the fabric in your hand.</p>
+      <div class="cta-row"><a class="btn btn-navy" href="#quote" data-ask="Samples">Request samples <span class="arr" aria-hidden="true">→</span></a></div>
+    </div>
+    <dl class="promises" id="facts">
+      <div data-reveal><dt>Minimum order</dt><dd>Depends on the item and fabric. Tell us your quantity and we confirm it with your quote.</dd></div>
+      <div data-reveal><dt>Lead time</dt><dd>Confirmed with your quote, before production starts.</dd></div>
+      <div data-reveal><dt>Samples</dt><dd>Ask for fabric swatches or a sample piece before you commit to a full order. We confirm what we can send.</dd></div>
+      <div data-reveal><dt>Delivery</dt><dd>All over the UAE.</dd></div>
+    </dl>
+  </div>
+</section>
+
 <!-- ============ part: reviews (demo content, replace before launch) ============ -->
 <section class="section section-paper" id="reviews" data-part="reviews">
   <div class="wrap rail-head">
@@ -403,6 +475,11 @@
     </div>
 
     <form class="quote-form" id="quote-form" novalidate>
+      <fieldset class="field field-wide checks">
+        <legend>What would you like?</legend>
+        <label><input id="q-ask-quote" name="ask" type="radio" value="Quote" checked> A quote</label>
+        <label><input id="q-ask-samples" name="ask" type="radio" value="Samples"> Samples or swatches first</label>
+      </fieldset>
       <div class="field">
         <label for="q-name">Your name</label>
         <input id="q-name" name="name" type="text" autocomplete="name" required>

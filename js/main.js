@@ -350,6 +350,68 @@
 
   /* ---------- Quote form ----------
      In WordPress this handler is replaced by a real form plugin submission. */
+  /* "Request samples" buttons preselect the samples option in the form */
+  $$('[data-ask]').forEach((el) => el.addEventListener('click', () => {
+    $('q-ask-samples').checked = el.dataset.ask === 'Samples';
+    $('q-ask-quote').checked = !$('q-ask-samples').checked;
+  }));
+
+  /* Logo preview: a mock-up drawn in the visitor's browser. The file is read
+     locally and never sent anywhere. x and y are the left chest, in % of the frame. */
+  (() => {
+    const GARMENTS = {
+      chef: { name: 'Chef jacket', x: 68, y: 33, tone: 'original' },
+      scrubs: { name: 'Scrub suit', x: 67, y: 30, tone: 'white' },
+      security: { name: 'Security shirt', x: 64, y: 30, tone: 'white' },
+      workwear: { name: 'Coverall', x: 63, y: 40, tone: 'white' },
+    };
+    const stage = $('logo-stage');
+    if (!stage) return;
+    const mark = $('logo-mark');
+    const ghost = $('logo-ghost');
+    const note = $('logo-note');
+    let url = '';
+    const draw = () => {
+      const g = GARMENTS[$('logo-on').value] || GARMENTS.chef;
+      const x = $('logo-side').value === 'right' ? 100 - g.x : g.x;
+      stage.style.setProperty('--x', x + '%');
+      stage.style.setProperty('--y', g.y + '%');
+      stage.style.setProperty('--w', $('logo-size').value + '%');
+      stage.dataset.tone = $('logo-tone').value;
+      stage.dataset.cloth = g.tone === 'original' ? 'light' : 'dark';
+    };
+    $('logo-on').addEventListener('change', () => {
+      const key = $('logo-on').value;
+      const g = GARMENTS[key] || GARMENTS.chef;
+      $('logo-garment').src = 'assets/' + key + '.jpg';
+      $('logo-garment').alt = g.name;
+      $('logo-tone').value = g.tone; /* a sensible start: white thread on navy cloth */
+      draw();
+    });
+    ['logo-side', 'logo-tone', 'logo-size'].forEach((id) => $(id).addEventListener('input', draw));
+    $('logo-file').addEventListener('change', () => {
+      const f = $('logo-file').files && $('logo-file').files[0];
+      if (!f) return;
+      if (!/^image\/(png|jpeg|webp|svg\+xml)$/.test(f.type)) { note.textContent = 'Please choose a PNG, JPEG, WebP or SVG image.'; return; }
+      if (f.size > 5 * 1024 * 1024) { note.textContent = 'That file is over 5 MB. Please choose a smaller one.'; return; }
+      if (url) URL.revokeObjectURL(url);
+      url = URL.createObjectURL(f);
+      mark.onerror = () => { mark.hidden = true; ghost.hidden = false; note.textContent = 'That file could not be shown. Please try a PNG or JPEG.'; };
+      mark.onload = () => { mark.hidden = false; ghost.hidden = true; note.textContent = 'Showing your logo. It stays on your device; nothing is uploaded.'; };
+      mark.src = url;
+    });
+    $('logo-add').addEventListener('click', () => {
+      const g = GARMENTS[$('logo-on').value] || GARMENTS.chef;
+      const added = addItem('Logo branding on ' + g.name.toLowerCase() + ' (' + $('logo-side').selectedOptions[0].textContent.toLowerCase() + ')', 'Uniform');
+      saveBasket();
+      drawBasket();
+      note.textContent = added
+        ? 'Added to your enquiry list. Attach the logo file when you send your enquiry on WhatsApp or email.'
+        : 'That is already in your enquiry list.';
+    });
+    draw();
+  })();
+
   const form = $('quote-form');
   let lastSaved = '';
 
@@ -397,7 +459,8 @@
       const details = str($('q-details').value, 2000);
       const items = basket.map((x) => ({ name: x.name, kind: x.kind, qty: x.qty }));
 
-      const lines = ['Hello Snapsup, I would like a quote.', 'Name: ' + name];
+      const ask = $('q-ask-samples').checked ? 'Samples' : 'Quote';
+      const lines = [ask === 'Samples' ? 'Hello Snapsup, I would like samples or swatches before ordering.' : 'Hello Snapsup, I would like a quote.', 'Name: ' + name];
       if (company) lines.push('Company: ' + company);
       if (phone) lines.push('Phone: ' + phone);
       if (email) lines.push('Email: ' + email);
@@ -411,7 +474,7 @@
       const text = lines.join('\n');
       $('quote-text').textContent = text;
       $('quote-wa').href = 'https://wa.me/' + contact.whatsapp + '?text=' + encodeURIComponent(text);
-      $('quote-mail').href = 'mailto:' + contact.email + '?subject=' + encodeURIComponent('Quote request') + '&body=' + encodeURIComponent(text);
+      $('quote-mail').href = 'mailto:' + contact.email + '?subject=' + encodeURIComponent(ask === 'Samples' ? 'Sample request' : 'Quote request') + '&body=' + encodeURIComponent(text);
       $('quote-out').hidden = false;
       $('quote-out').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
 
@@ -420,7 +483,7 @@
       const note = $('q-saved');
       if (text !== lastSaved) {
         note.hidden = true;
-        const rec = { name, company, phone, email, sector, need, details, items, status: 'New', notes: '', createdAt: new Date().toISOString() };
+        const rec = { ask, name, company, phone, email, sector, need, details, items, status: 'New', notes: '', createdAt: new Date().toISOString() };
         saveEnquiry(rec).then((ok) => {
           if (!ok) return;
           lastSaved = text;
@@ -579,6 +642,13 @@
       track.textContent = '';
       /* The list is laid out twice so the loop has no seam */
       marquee.concat(marquee).forEach((t) => track.append(make('span', null, t), make('i')));
+    }
+
+    const facts = pairs(d.facts, 8);
+    if (facts.length && changed('facts', facts)) {
+      const dl = $('facts');
+      dl.textContent = '';
+      facts.forEach((f) => { const row = make('div'); row.append(make('dt', null, f.k), make('dd', null, f.v)); dl.append(row); });
     }
 
     const steps = pairs(d.steps, 6);
