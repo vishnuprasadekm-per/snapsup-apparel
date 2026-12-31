@@ -24,12 +24,12 @@
     const s = str(v, 200);
     return /^assets\/[\w.-]+\.(jpg|jpeg|png|webp)$/.test(s) || /^\/_blob\/[\w-]+$/.test(s) ? s : fallback;
   };
-  /* A capability of the preview host, or null anywhere else (WordPress, local file) */
+  /* A capability of the preview host or the public preview's server, or null anywhere else (WordPress, local file) */
   const cap = (name) => {
     try {
-      return window.claude && window.claude.use
-        ? Promise.resolve(window.claude.use(name)).catch(() => null)
-        : Promise.resolve(null);
+      if (window.claude && window.claude.use) return Promise.resolve(window.claude.use(name)).catch(() => null);
+      /* The public preview's own server, when there is one (js/backend.js) */
+      return window.SnapsupBackend ? window.SnapsupBackend.use(name).catch(() => null) : Promise.resolve(null);
     } catch (e) { return Promise.resolve(null); }
   };
   const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

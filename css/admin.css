@@ -107,3 +107,9 @@
   .adm-actions { flex-basis: 100%; justify-content: flex-end; }
   .adm-kvs { grid-template-columns: minmax(0, 1fr); }
 }
+.adm-top-actions { display: flex; gap: 8px; align-items: center; }
+.adm-login { display: grid; gap: 10px; width: 100%; max-width: 360px; }
+.adm-login label { font: 500 0.72rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--label); }
+.adm-login input { min-height: 48px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); color: var(--ink); font: inherit; }
+.adm-login .btn { justify-self: start; }
+.adm-error { min-height: 1.4em; margin: 0; color: #9a2b1f; font-size: 0.92rem; }

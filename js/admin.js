@@ -516,13 +516,50 @@
       h('a', { class: 'btn btn-navy', href: '#top', text: 'Back to the website' })));
   }
 
+  /* Password sign-in for the public preview. The password is checked on the
+     server; the browser only keeps a session pass until the tab is closed. */
+  function login(own) {
+    root.textContent = '';
+    const input = h('input', { id: 'adm-pass', type: 'password', autocomplete: 'current-password', required: true });
+    const err = h('p', { class: 'adm-error', role: 'alert' });
+    const btn = h('button', { class: 'btn btn-navy', type: 'submit', text: 'Sign in' });
+    const form = h('form', { class: 'adm-login' },
+      h('label', { for: 'adm-pass', text: 'Admin password' }), input, err, btn);
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!input.value) { err.textContent = 'Enter the admin password.'; input.focus(); return; }
+      btn.disabled = true; err.textContent = '';
+      try {
+        await own.signIn(input.value);
+        open();
+      } catch (ex) {
+        err.textContent = (ex && ex.message) || 'Sign in did not go through. Please try again.';
+        btn.disabled = false; input.select();
+      }
+    });
+    root.append(h('div', { class: 'adm-gate' }, h('h1', { text: 'Team sign in' }),
+      h('p', { text: 'This area is for the Snapsup team.' }), form,
+      h('a', { class: 'link-btn', href: '#top', text: 'Back to the website' })));
+    input.focus();
+  }
+
+  function signOutButton() {
+    const own = !(window.claude && window.claude.use) && window.SnapsupBackend;
+    if (!own) return null;
+    const b = h('button', { class: 'adm-btn adm-btn-light', type: 'button', text: 'Sign out' });
+    b.addEventListener('click', () => { own.signOut(); location.hash = '#top'; location.reload(); });
+    return b;
+  }
+
   function shell() {
     root.textContent = '';
     root.append(
       h('header', { class: 'adm-top' },
         h('div', null, h('strong', { text: 'Snapsup admin' }), h('span', { class: 'adm-note', text: 'Preview backend' })),
         h('p', { class: 'adm-statusline', id: 'adm-status', role: 'status' }),
-        h('a', { class: 'adm-btn adm-btn-light', href: '#top', text: 'View website' })),
+        h('div', { class: 'adm-top-actions' },
+          h('a', { class: 'adm-btn adm-btn-light', href: '#top', text: 'View website' }),
+          signOutButton())),
       h('div', { class: 'adm-body' },
         h('nav', { class: 'adm-nav', id: 'adm-nav', 'aria-label': 'Admin sections' }),
         h('main', { class: 'adm-main', id: 'adm-main' })),
@@ -579,6 +616,14 @@
     const [d, user, a, dl] = await Promise.all([cap('db'), cap('user'), cap('assets'), cap('downloads')]);
     clearTimeout(slow);
     const editor = user ? await Promise.resolve(user.canEdit()).catch(() => false) : false;
+    const own = !(window.claude && window.claude.use) && window.SnapsupBackend; /* public preview: password login */
+    if (d && !editor && own) {
+      started = false;
+      const st = await own.status();
+      if (st && st.ready) login(own);
+      else message('Admin not set up yet', 'The site owner needs to set the admin password on the host before anyone can sign in.');
+      return;
+    }
     if (!d || !editor) {
       started = false;
       message('Team access only', d
