@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://snapsup-apparel.netlify.app/sitemap.xml

@@ -482,6 +482,51 @@ button { font-family: inherit; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+/* FAQ, sector pages and sector links (written by build_seo.py) */
+.faq { border-top: 2px solid var(--navy); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; padding: 20px 34px 20px 0; min-height: 44px; font: 400 1.25rem/1.3 var(--font-display); list-style: none; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: 18px; font: 400 1.4rem/1 var(--font-body); color: var(--ink-soft); }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { padding: 0 0 22px; color: var(--ink-soft); max-width: 62ch; }
+.site-footer .footer-sectors { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 6px 22px; margin-top: 36px; font-size: 0.9rem; }
+.site-footer .footer-sectors a { display: inline-flex; width: auto; }
+.footer-sectors span { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; align-self: center; }
+.footer-sectors a, .other-sectors a { color: inherit; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
+.sub-nav { display: flex; align-items: center; gap: 26px; }
+.sub-nav a:not(.btn) { color: var(--sand); text-decoration: none; font-size: 0.92rem; }
+.page-hero { padding-top: clamp(130px, 16vw, 190px); }
+.page-hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(28px, 6vw, 80px); align-items: center; }
+.page-hero h1 { font: 400 clamp(2.2rem, 5vw, 3.9rem)/1.06 var(--font-display); margin: 14px 0 22px; }
+.page-hero img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.page-lede { color: var(--on-navy); font-size: 1.1rem; max-width: 56ch; margin-bottom: 30px; }
+.crumbs { font: 500 0.72rem/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--sky); }
+.crumbs a { color: inherit; }
+.btn-line { background: transparent; border-color: var(--line-sand); color: var(--sand); }
+.btn-line:hover { border-color: var(--sand); }
+.kit-lists { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 80px); }
+.kit-lists h2 { font: 400 1.7rem/1.2 var(--font-display); margin-bottom: 14px; }
+.kit-lists ul { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--navy); }
+.kit-lists li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.spec-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 32px 24px; }
+.spec-card img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 16px; }
+.spec-card h3, .subpage .section > .wrap > h3 { font: 400 1.4rem/1.2 var(--font-display); margin: 0 0 6px; }
+.subpage .section > .wrap > h3 { margin-top: 36px; }
+.spec-card p { color: var(--ink-soft); margin-bottom: 10px; }
+.spec-card table, .spec-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.spec-card th, .spec-card td, .spec-table th, .spec-table td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-top: 1px solid var(--line); font-weight: 400; }
+.spec-card th, .spec-table thead th { font: 500 0.7rem/1.5 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); white-space: nowrap; }
+.spec-table tbody th { font-weight: 500; }
+.table-scroll { overflow-x: auto; }
+.spec-table { min-width: 560px; }
+.other-sectors { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 44px; padding-top: 20px; border-top: 1px dashed var(--line-sand); font-size: 0.92rem; }
+.other-sectors span { font: 500 0.72rem/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--sky); align-self: center; }
+@media (max-width: 800px) {
+  .page-hero-grid, .kit-lists { grid-template-columns: 1fr; }
+  .page-hero img { max-width: 420px; }
+  .sub-nav a:not(.btn) { display: none; }
+}
 /* Logo preview */
 .logo-lab { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
 .logo-stage { position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--sky-tint); --x: 68%; --y: 33%; --w: 15%; }
