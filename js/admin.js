@@ -16,7 +16,13 @@
     ['assets/denim.jpg', 'Jeans'], ['assets/school.jpg', 'School uniform'], ['assets/bellhop.jpg', 'Bellhop'],
     ['assets/waiter.jpg', 'Waiter'], ['assets/robes.jpg', 'Bath robes'], ['assets/bed.jpg', 'Hotel bed'],
     ['assets/towels.jpg', 'Towels'], ['assets/banquet.jpg', 'Banquet table'], ['assets/ward.jpg', 'Hospital ward'],
-    ['assets/hero.jpg', 'Pillows, wide']
+    ['assets/hero.jpg', 'Pillows, wide'], ['assets/trousers.jpg', 'Trousers'], ['assets/labcoat.jpg', 'Lab coat'], ['assets/sports.jpg', 'Sports kit'],
+    ['assets/pillows.jpg', 'Pillows'], ['assets/pillowcovers.jpg', 'Pillow covers'], ['assets/pillowprotector.jpg', 'Pillow protector'],
+    ['assets/duvet.jpg', 'Duvet'], ['assets/mattressprotector.jpg', 'Mattress protector'], ['assets/latex.jpg', 'Latex pillow'],
+    ['assets/handtowel.jpg', 'Hand towels'], ['assets/facetowel.jpg', 'Face towels'], ['assets/bathmat.jpg', 'Bath mat'],
+    ['assets/pooltowel.jpg', 'Pool towels'], ['assets/terryrobe.jpg', 'Terry robe'], ['assets/napkins.jpg', 'Napkins'],
+    ['assets/tablecloth.jpg', 'Polyester table cloth'], ['assets/slipcloth.jpg', 'Slip cloth'], ['assets/chaircover.jpg', 'Chair covers'],
+    ['assets/blanket.jpg', 'Cellular blankets'], ['assets/flatsheet.jpg', 'Flat sheets']
   ];
 
   /* One entry per editable list. Field types: text, area, lines, pairs, select, check, image. */
@@ -39,6 +45,7 @@
         { k: 'range', label: 'Range', type: 'select', options: RANGES },
         { k: 'fabric', label: 'Fabric and construction', type: 'area', max: 300 },
         { k: 'sizes', label: 'Sizes', type: 'text', max: 160 },
+        { k: 'image', label: 'Photo', type: 'image' },
         { k: 'hidden', label: 'Hide from the website', type: 'check' }
       ]
     },
@@ -73,6 +80,7 @@
     { k: 'statement', label: 'Statement paragraph', type: 'area', max: 400 },
     { k: 'marquee', label: 'Scrolling product strip', type: 'lines', hint: 'One product per row.' },
     { k: 'steps', label: 'How we work', type: 'pairs', hint: 'One step per line, written as Title: what happens.' },
+    { k: 'about', label: 'About Snapsup', type: 'pairs', hint: 'One per line, written as Heading: text. Example: Our vision: To be the leading provider' },
     { k: 'facts', label: 'Before you order', type: 'pairs', hint: 'One per line, written as Label: answer. Example: Minimum order: 25 pieces per style' },
     { k: 'contact.whatsapp', label: 'WhatsApp number', type: 'text', max: 24, hint: 'Digits with country code, for example 971589152235.' },
     { k: 'contact.phone1', label: 'Main phone, as shown', type: 'text', max: 40 },

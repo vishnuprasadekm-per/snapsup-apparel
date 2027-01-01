@@ -81,13 +81,13 @@
   /* ---------- Sector kit picker ---------- */
   let sectors = [
     { name: 'Hotels and resorts', roomsTitle: 'For the rooms', image: 'assets/bellhop.jpg',
-      staff: ['Front office and corporate shirts with trousers', 'Chef jackets, 210 GSM, S to 6XL', 'Polo and T-shirts for housekeeping and service', 'Security shirts with double flap pockets'],
-      rooms: ['Bed sheets and duvet covers in satin stripe, sateen or percale', 'Pillows, duvets and protectors', 'Bath, hand and face towels at 550 to 650 GSM', 'Bath robes in microwaffle or terry', 'Pool towels and banquet linen'] },
+      staff: ['Front office and corporate shirts with trousers', 'Hospitality uniforms for service and housekeeping', 'Chef jackets, 210 GSM, S to 6XL', 'Polo and T-shirts', 'Security shirts with double flap pockets'],
+      rooms: ['Bed sheets, duvet covers and pillow covers in satin stripe, sateen or percale', 'Pillows, duvets and protectors', 'Bath, hand and face towels at 550 to 650 GSM, and bath mats', 'Bath robes in microwaffle or terry', 'Pool towels and banquet linen', 'Latex pillows and mattresses'] },
     { name: 'Restaurants and banqueting', roomsTitle: 'For the tables', image: 'assets/waiter.jpg',
-      staff: ['Chef jackets with or without piping', 'Service shirts and trousers', 'Polo and T-shirts, 170 GSM cotton', 'Jeans in black, dark indigo or light indigo'],
+      staff: ['Chef jackets with or without piping', 'Restaurant service uniforms', 'Shirts and trousers', 'Polo and T-shirts, 170 GSM cotton', 'Jeans in black, dark indigo or light indigo'],
       rooms: ['Cotton napkins, 50×50 or 55×55 cm', 'Table cloths in cotton or stain resistant polyester', 'Slip cloths made to size', 'Stretch chair covers with reinforced foot pockets'] },
     { name: 'Hospitals and clinics', roomsTitle: 'For the wards', image: 'assets/scrubs.jpg',
-      staff: ['Scrub suits, 165 GSM, in 12 colours', 'Lab coats in men\'s and women\'s cuts', 'Admin and reception shirts', 'Security shirts'],
+      staff: ['Scrub suits, 165 GSM, in 12 colours', 'Lab coats in men\'s and women\'s styles', 'Admin and reception shirts and trousers', 'Security shirts'],
       rooms: ['Cotton cellular thermal blankets', 'Poly cotton flat and top sheets, TC 180 to 300', 'Waterproof pillow and mattress protectors', 'Towels for patient rooms'] },
     { name: 'Corporate offices', roomsTitle: 'If you run staff accommodation', image: 'assets/shirt.jpg',
       staff: ['Oxford shirts, 140 GSM, in white or sky blue', 'Plain weave shirts in four colours, full or half sleeve', 'Formal trousers', 'Polo shirts for events and field teams'],
@@ -96,7 +96,7 @@
       staff: ['School and institutional uniforms', 'Sports and team kits', 'Polo and T-shirts for PE', 'Uniforms for security and support staff'],
       rooms: ['Bed linen and protectors', 'Towels'] },
     { name: 'Industrial and facilities', roomsTitle: 'If you run staff accommodation', image: 'assets/workwear.jpg',
-      staff: ['Coveralls and protective workwear', 'Polo and T-shirts', 'Jeans and work trousers', 'Security uniforms'],
+      staff: ['Coveralls, boiler suits and protective workwear', 'Polo and T-shirts', 'Jeans and work trousers', 'Security uniforms'],
       rooms: ['Poly cotton sheets built for heavy laundry', 'Pillows, protectors and towels'] }
   ];
   let sectorIndex = 0;
@@ -148,7 +148,7 @@
       s.staff.forEach((name) => addItem(name, 'Uniform', true));
       s.rooms.forEach((name) => addItem(name, 'Linen', true));
       const sel = $('q-sector');
-      if (sel && sectorIndex < sel.options.length - 1) sel.selectedIndex = sectorIndex;
+      if (sel && sectorIndex < 6) sel.selectedIndex = sectorIndex;
       if (s.rooms.length) $('q-linen').checked = true;
       saveBasket();
       drawBasket();
@@ -651,6 +651,13 @@
       facts.forEach((f) => { const row = make('div'); row.append(make('dt', null, f.k), make('dd', null, f.v)); dl.append(row); });
     }
 
+    const about = pairs(d.about, 6);
+    if (about.length && changed('about', about)) {
+      const dl = $('about-list');
+      dl.textContent = '';
+      about.forEach((f) => { const row = make('div'); row.append(make('dt', null, f.k), make('dd', null, f.v)); dl.append(row); });
+    }
+
     const steps = pairs(d.steps, 6);
     if (steps.length && changed('steps', steps)) {
       const ol = $('steps');
@@ -710,7 +717,15 @@
           const name = str(r.name, 80);
           if (!name) return;
           const row = make('div', 'row');
-          row.append(make('b', null, name), make('span', null, str(r.fabric, 300)), make('span', null, str(r.sizes, 160)));
+          const fig = make('figure');
+          const img = new Image();
+          img.src = safeImg(r.image, 'assets/' + (range === 'bath' ? 'towels' : range === 'banquet' ? 'banquet' : range === 'hospital' ? 'ward' : 'bed') + '.jpg');
+          img.alt = name;
+          img.loading = 'lazy';
+          img.width = 800;
+          img.height = 800;
+          fig.append(img);
+          row.append(fig, make('b', null, name), make('span', null, str(r.fabric, 300)), make('span', null, str(r.sizes, 160)));
           box.appendChild(row);
         });
         if (!box.children.length) box.appendChild(make('p', 'rows-empty', 'Ask us about this range.'));
