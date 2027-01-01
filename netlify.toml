@@ -19,3 +19,63 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=86400"
+
+[[redirects]]
+  from = "/hotel-uniforms-linen-dubai"
+  to = "/hotel-uniforms-linen-uae"
+  status = 301
+
+[[redirects]]
+  from = "/hotel-uniforms-linen-dubai.html"
+  to = "/hotel-uniforms-linen-uae"
+  status = 301
+
+[[redirects]]
+  from = "/restaurant-uniforms-banquet-linen-dubai"
+  to = "/restaurant-uniforms-banquet-linen-uae"
+  status = 301
+
+[[redirects]]
+  from = "/restaurant-uniforms-banquet-linen-dubai.html"
+  to = "/restaurant-uniforms-banquet-linen-uae"
+  status = 301
+
+[[redirects]]
+  from = "/hospital-uniforms-linen-dubai"
+  to = "/hospital-uniforms-linen-uae"
+  status = 301
+
+[[redirects]]
+  from = "/hospital-uniforms-linen-dubai.html"
+  to = "/hospital-uniforms-linen-uae"
+  status = 301
+
+[[redirects]]
+  from = "/corporate-uniforms-dubai"
+  to = "/corporate-uniforms-uae"
+  status = 301
+
+[[redirects]]
+  from = "/corporate-uniforms-dubai.html"
+  to = "/corporate-uniforms-uae"
+  status = 301
+
+[[redirects]]
+  from = "/school-uniforms-dubai"
+  to = "/school-uniforms-uae"
+  status = 301
+
+[[redirects]]
+  from = "/school-uniforms-dubai.html"
+  to = "/school-uniforms-uae"
+  status = 301
+
+[[redirects]]
+  from = "/workwear-coveralls-dubai"
+  to = "/workwear-coveralls-uae"
+  status = 301
+
+[[redirects]]
+  from = "/workwear-coveralls-dubai.html"
+  to = "/workwear-coveralls-uae"
+  status = 301

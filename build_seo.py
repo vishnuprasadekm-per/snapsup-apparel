@@ -26,59 +26,60 @@ def rows(key):
 uniforms, linen, sectors = rows('uniforms'), rows('linen'), rows('sectors')
 RANGES = {'bed': 'Bed linen', 'bath': 'Bath linen', 'banquet': 'Banquet linen', 'hospital': 'Hospital linen'}
 TEL = '+' + re.sub(r'\D', '', contact['phone1'])
+EMIRATES = 'Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah'
 
 # Hand-written copy per sector. Facts come from the company profile only.
 PAGES = {
     'Hotels and resorts': dict(
-        slug='hotel-uniforms-linen-dubai', h1='Hotel uniforms and linen supplier in Dubai',
-        title='Hotel Uniforms & Linen Supplier in Dubai, UAE | Snapsup Apparel',
-        desc='Hotel staff uniforms and hotel linen from one Dubai supplier: front office shirts, chef jackets, bed sheets, 650 GSM towels and bath robes, made to your specification.',
-        intro='Snapsup Apparel supplies hotels and resorts in Dubai and across the UAE with both staff uniforms and room linen. The same team that dresses your front office, kitchen, housekeeping and security also fits out your beds, bathrooms, pool and banquet hall, so one order covers the property.',
-        uniforms=['Corporate shirts', 'Chef jackets', 'Polo and T-shirts', 'Security'], ranges=['bed', 'bath', 'banquet'],
+        slug='hotel-uniforms-linen-uae', h1='Hotel uniforms and linen supplier in the UAE',
+        title='Hotel Uniforms & Linen Supplier in the UAE | Snapsup Apparel',
+        desc='Hotel staff uniforms and hotel linen from one UAE supplier: front office shirts, chef jackets, bed sheets, 650 GSM towels and bath robes, made to your specification.',
+        intro='Snapsup Apparel supplies hotels and resorts across the UAE with both staff uniforms and room linen. The same team that dresses your front office, kitchen, housekeeping and security also fits out your beds, bathrooms, pool and banquet hall, so one order covers the property.',
+        uniforms=['Corporate shirts', 'Trousers', 'Hospitality and restaurant', 'Chef jackets', 'Polo and T-shirts', 'Security'], ranges=['bed', 'bath', 'banquet'],
         faq=[('What GSM are your hotel towels?', 'Bath and hand towels are 650 GSM combed or ring spun cotton, face towels are 550 GSM, pool towels are 500 to 550 GSM and bath mats are 950 to 1100 GSM.'),
              ('Can one order cover hotel uniforms and hotel linen?', 'Yes. Snapsup supplies staff uniforms and bed, bath and banquet linen together, quoted as one order and delivered anywhere in the UAE.')]),
     'Restaurants and banqueting': dict(
-        slug='restaurant-uniforms-banquet-linen-dubai', h1='Restaurant uniforms and banquet linen in Dubai',
-        title='Restaurant Uniforms, Chef Jackets & Banquet Linen Dubai | Snapsup Apparel',
-        desc='Chef jackets, service uniforms, napkins, table cloths and chair covers for restaurants, caterers and banquet halls in Dubai and across the UAE. Made to your sizes and colours.',
-        intro='Snapsup Apparel supplies restaurants, caterers and banqueting teams in Dubai and across the UAE. We make chef jackets and service uniforms for the team, and napkins, table cloths, slip cloths and chair covers for the tables, to your sizes and colours.',
-        uniforms=['Chef jackets', 'Polo and T-shirts', 'Jeans and trousers', 'Corporate shirts'], ranges=['banquet'],
+        slug='restaurant-uniforms-banquet-linen-uae', h1='Restaurant uniforms and banquet linen in the UAE',
+        title='Restaurant Uniforms, Chef Jackets & Banquet Linen UAE | Snapsup Apparel',
+        desc='Chef jackets, service uniforms, napkins, table cloths and chair covers for restaurants, caterers and banquet halls across the UAE. Made to your sizes and colours.',
+        intro='Snapsup Apparel supplies restaurants, caterers and banqueting teams across the UAE. We make chef jackets and service uniforms for the team, and napkins, table cloths, slip cloths and chair covers for the tables, to your sizes and colours.',
+        uniforms=['Chef jackets', 'Hospitality and restaurant', 'Corporate shirts', 'Trousers', 'Polo and T-shirts', 'Jeans'], ranges=['banquet'],
         faq=[('What sizes do your chef jackets come in?', 'Chef jackets are 210 GSM in a 65/35 poly cotton or 60/40 cotton poly blend, in sizes S to 6XL, half or full sleeve, with or without piping.'),
              ('What table linen do you supply?', 'Cotton napkins in 50×50 or 55×55 cm, table cloths in 100% cotton or stain resistant spun polyester at 200 to 240 GSM, slip cloths to match, and stretch chair covers with reinforced foot pockets.')]),
     'Hospitals and clinics': dict(
-        slug='hospital-uniforms-linen-dubai', h1='Hospital uniforms and linen supplier in Dubai',
-        title='Scrub Suits, Lab Coats & Hospital Linen Dubai | Snapsup Apparel',
-        desc='Scrub suits in 12 colours, lab coats and hospital linen for hospitals and clinics in Dubai and the UAE: thermal blankets, flat sheets and waterproof protectors.',
-        intro='Snapsup Apparel supplies hospitals and clinics in Dubai and across the UAE with scrub suits, lab coats and uniforms for admin, reception and security teams, together with ward linen built for heavy industrial laundering.',
-        uniforms=['Healthcare', 'Corporate shirts', 'Security'], ranges=['hospital'],
+        slug='hospital-uniforms-linen-uae', h1='Hospital uniforms and linen supplier in the UAE',
+        title='Scrub Suits, Lab Coats & Hospital Linen UAE | Snapsup Apparel',
+        desc='Scrub suits in 12 colours, lab coats and hospital linen for hospitals and clinics across the UAE: thermal blankets, flat sheets and waterproof protectors.',
+        intro='Snapsup Apparel supplies hospitals and clinics across the UAE with scrub suits, lab coats and uniforms for admin, reception and security teams, together with ward linen built for heavy industrial laundering.',
+        uniforms=['Scrub suits', 'Lab coats', 'Corporate shirts', 'Trousers', 'Security'], ranges=['hospital'],
         faq=[('What fabric are your scrub suits?', 'Scrub suits are 65/35 poly cotton at 165 GSM in 12 colours, sizes S to 6XL. Lab coats are 65/35 poly cotton at 165 GSM or 100% polyester at 180 GSM, in men\'s and women\'s cuts.'),
              ('Is your hospital linen suitable for industrial laundry?', 'Yes. Flat and top sheets are 50/50 poly cotton percale at thread counts from 180 to 300, made for heavy industrial laundry. Protectors have a waterproof PU under layer.')]),
     'Corporate offices': dict(
-        slug='corporate-uniforms-dubai', h1='Corporate uniform supplier in Dubai',
-        title='Corporate Uniforms & Staff Shirts Supplier in Dubai | Snapsup Apparel',
-        desc='Corporate shirts, formal trousers and polo shirts for office, retail and field teams in Dubai and across the UAE. Oxford and plain weave, made to your sizes and colours.',
-        intro='Snapsup Apparel supplies corporate uniforms to offices, retail and field teams in Dubai and across the UAE: Oxford and plain weave shirts, formal trousers and polo shirts, made to your sizes and colours.',
-        uniforms=['Corporate shirts', 'Polo and T-shirts', 'Jeans and trousers'], ranges=[],
+        slug='corporate-uniforms-uae', h1='Corporate uniform supplier in the UAE',
+        title='Corporate Uniforms & Staff Shirts Supplier in the UAE | Snapsup Apparel',
+        desc='Corporate shirts, formal trousers and polo shirts for office, retail and field teams across the UAE. Oxford and plain weave, made to your sizes and colours.',
+        intro='Snapsup Apparel supplies corporate uniforms to offices, retail and field teams across the UAE: Oxford and plain weave shirts, formal trousers and polo shirts, made to your sizes and colours.',
+        uniforms=['Corporate shirts', 'Trousers', 'Polo and T-shirts'], ranges=[],
         faq=[('What corporate shirt fabrics do you offer?', 'Oxford and plain weave shirts in a 65/35 poly cotton blend at 115, 130 or 140 GSM, in sizes 36 to 46, full or half sleeve, in white, sky blue, light grey or black.')]),
     'Schools': dict(
-        slug='school-uniforms-dubai', h1='School uniform and sports kit supplier in Dubai',
-        title='School Uniforms & Sports Kits Supplier in Dubai | Snapsup Apparel',
-        desc='School and institutional uniforms, sports and team kits and PE polo shirts for schools in Dubai and across the UAE, made to your crest, colours and age groups.',
-        intro='Snapsup Apparel supplies schools and institutions in Dubai and across the UAE with uniforms, sports and team kits and PE wear, made to your crest, colours and age groups, plus uniforms for security and support staff.',
-        uniforms=['School and sports', 'Polo and T-shirts', 'Security'], ranges=[],
+        slug='school-uniforms-uae', h1='School uniform and sports kit supplier in the UAE',
+        title='School Uniforms & Sports Kits Supplier in the UAE | Snapsup Apparel',
+        desc='School and institutional uniforms, sports and team kits and PE polo shirts for schools across the UAE, made to your crest, colours and age groups.',
+        intro='Snapsup Apparel supplies schools and institutions across the UAE with uniforms, sports and team kits and PE wear, made to your crest, colours and age groups, plus uniforms for security and support staff.',
+        uniforms=['School and institutional', 'Sports and team kits', 'Polo and T-shirts', 'Security'], ranges=[],
         faq=[('Can school uniforms be made in our colours and crest?', 'Yes. School and institutional uniforms and team kits are made to your crest, colours and age groups. Send your requirement and we confirm the details with your quote.')]),
     'Industrial and facilities': dict(
-        slug='workwear-coveralls-dubai', h1='Workwear and coverall supplier in Dubai',
-        title='Coveralls, Workwear & Security Uniforms Dubai | Snapsup Apparel',
-        desc='Coveralls, protective workwear, work trousers and security uniforms for industrial and facilities teams in Dubai and across the UAE, made to your site colours and sizing.',
-        intro='Snapsup Apparel supplies industrial and facilities management teams in Dubai and across the UAE with coveralls, protective workwear, polo shirts, work trousers and security uniforms, made to your site colours and sizing.',
-        uniforms=['Coveralls and workwear', 'Security', 'Polo and T-shirts', 'Jeans and trousers'], ranges=[],
+        slug='workwear-coveralls-uae', h1='Workwear and coverall supplier in the UAE',
+        title='Coveralls, Workwear & Security Uniforms UAE | Snapsup Apparel',
+        desc='Coveralls, protective workwear, work trousers and security uniforms for industrial and facilities teams across the UAE, made to your site colours and sizing.',
+        intro='Snapsup Apparel supplies industrial and facilities management teams across the UAE with coveralls, protective workwear, polo shirts, work trousers and security uniforms, made to your site colours and sizing.',
+        uniforms=['Coveralls and workwear', 'Security', 'Polo and T-shirts', 'Jeans', 'Trousers'], ranges=[],
         faq=[('Can coveralls be made in our company colours?', 'Yes. Coveralls and workwear are made to your site colours and sizing. Send your requirement and we confirm fabric and details with your quote.')]),
 }
 
 FAQ = [
-    ('What does Snapsup Apparel supply?', 'Snapsup Apparel Trading LLC supplies custom uniforms and hotel, hospital and banquet linen to businesses. Uniforms cover corporate shirts, chef jackets, scrub suits and lab coats, security shirts, coveralls, polo shirts, trousers and school wear. Linen covers bed sheets, duvets, pillows, towels, bath robes, napkins, table cloths and hospital sheets and blankets.'),
-    ('Where is Snapsup Apparel based and where does it deliver?', f"Snapsup Apparel is based in {contact['address']} and delivers all over the UAE."),
+    ('What does Snapsup Apparel supply?', 'Snapsup Apparel Trading LLC supplies custom uniforms and hotel, hospital and banquet linen to businesses. Uniforms cover corporate shirts, trousers, hospitality and restaurant uniforms, chef jackets, scrub suits, lab coats, security shirts, coveralls, polo and T-shirts, jeans, school uniforms and sports kits. Linen covers bed sheets, duvet covers, pillows, pillow covers, duvets, protectors, latex pillows and mattresses, towels, bath mats, bath robes, napkins, table cloths, slip cloths, chair covers and hospital sheets and blankets.'),
+    ('Where does Snapsup Apparel deliver?', f"Our office is in {contact['address']}. We supply and deliver all over the UAE: {EMIRATES}. Tell us where the shipment is needed and we arrange it."),
     ('Can uniforms be customised?', 'Yes. Every order is made to your sizes, colours and fabric specification. We agree fabric, weight, colour, style and sizing with you before production.'),
     ('Can I order uniforms and linen from the same supplier?', 'Yes. Snapsup supplies both, so one order can cover your staff and your rooms, with one delivery and one team to call.'),
     ('What towel weights do you offer for hotels?', 'Bath and hand towels at 650 GSM, face towels at 550 GSM, pool towels at 500 to 550 GSM and bath mats at 950 to 1100 GSM, in combed or ring spun cotton.'),
@@ -106,7 +107,7 @@ BUSINESS = {
     'description': site['lede'], 'logo': BASE + 'assets/logo.png', 'image': BASE + 'assets/og.jpg',
     'telephone': TEL, 'email': contact['email'],
     'address': {'@type': 'PostalAddress', 'streetAddress': 'Al Nahda 1', 'addressLocality': 'Dubai', 'addressCountry': 'AE'},
-    'areaServed': {'@type': 'Country', 'name': 'United Arab Emirates'},
+    'areaServed': [{'@type': 'Country', 'name': 'United Arab Emirates'}] + [{'@type': 'AdministrativeArea', 'name': n} for n in EMIRATES.replace(' and ', ', ').split(', ')],
     'contactPoint': {'@type': 'ContactPoint', 'contactType': 'sales', 'telephone': TEL, 'email': contact['email'],
                      'areaServed': 'AE', 'availableLanguage': ['en'], 'url': 'https://wa.me/' + contact['whatsapp']},
     'knowsAbout': ['Staff uniforms', 'Hotel linen', 'Hospital linen', 'Banquet linen', 'Workwear'],
@@ -138,8 +139,8 @@ def head_tags(title, desc, url, image='assets/og.jpg'):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="geo.region" content="AE-DU">
-<meta name="geo.placename" content="Dubai">'''
+<meta name="geo.region" content="AE">
+<meta name="geo.placename" content="United Arab Emirates">'''
 
 def between(text, name, new, anchor, before=True):
     """Replace the block between <!-- name --> markers, or insert it at anchor."""
@@ -155,7 +156,13 @@ ALTS = {'waiter': 'Waiter uniform with navy waistcoat and white shirt', 'robes':
         'scrubs': 'Navy scrub suit for hospital staff', 'shirt': 'Folded corporate shirts in white, blue and grey',
         'school': 'School uniform', 'workwear': 'Navy coverall with reflective tape', 'chef': 'White double breasted chef jacket',
         'security': 'Navy security shirt with double flap pockets', 'polo': 'Folded polo shirts', 'denim': 'Folded jeans',
-        'towels': 'Stack of white hotel towels', 'banquet': 'Banquet table with white table linen', 'ward': 'Hospital bed with white linen'}
+        'towels': 'Stack of white hotel towels', 'labcoat': 'White lab coat on a hanger', 'trousers': 'Folded formal trousers in navy, black and grey',
+        'flatsheet': 'Folded pale blue flat sheets on a hospital bed', 'blanket': 'Folded cotton cellular thermal blankets', 'sports': 'Team sports jerseys and shorts on a rail',
+        'slipcloth': 'Banquet table with a sand slip cloth over a white table cloth', 'terryrobe': 'White terry bath robe with shawl collar', 'tablecloth': 'Round banquet table with a navy polyester table cloth',
+        'napkins': 'Folded white cotton damask napkins', 'pooltowel': 'Navy and white striped pool towels beside a pool', 'chaircover': 'Banquet chairs with white stretch chair covers',
+        'facetowel': 'Rolled white face towels in a tray', 'latex': 'Latex pillow on a latex mattress', 'mattressprotector': 'Quilted mattress protector with corner elastic',
+        'duvet': 'Rolled white hotel duvet', 'handtowel': 'Stack of white hand towels beside a basin', 'bathmat': 'White cotton bath mat beside a bathtub',
+        'pillowcovers': 'Folded white pillow covers with satin stripe', 'pillowprotector': 'Quilted pillow protector on a pillow', 'pillows': 'White hotel pillows on a bed', 'banquet': 'Banquet table with white table linen', 'ward': 'Hospital bed with white linen'}
 
 def real_size(name):
     out = subprocess.run(['sips', '-g', 'pixelWidth', '-g', 'pixelHeight', str(SITE / 'assets' / name)], capture_output=True, text=True).stdout
@@ -179,8 +186,8 @@ def fix_images(text):
 # ---------------------------------------------------------------- home page
 p = SITE / 'index.html'
 x = p.read_text()
-HOME_TITLE = 'Uniform & Hotel Linen Supplier in Dubai, UAE | Snapsup Apparel'
-HOME_DESC = 'Snapsup Apparel supplies custom staff uniforms and hotel, hospital and banquet linen across the UAE. Made to your sizes, colours and fabric. Get a quote from Dubai.'
+HOME_TITLE = 'Uniform & Hotel Linen Supplier in the UAE | Snapsup Apparel'
+HOME_DESC = 'Snapsup Apparel supplies custom staff uniforms and hotel, hospital and banquet linen across the UAE. Made to your sizes, colours and fabric, delivered to every emirate. Get a quote.'
 x = re.sub(r'<title>.*?</title>', f'<title>{e(HOME_TITLE)}</title>', x, count=1)
 x = re.sub(r'<meta name="description"[^>]*>\n', '', x)
 graph = [BUSINESS,
@@ -203,6 +210,42 @@ links = '\n'.join(f'    <a href="{PAGES[s["name"]]["slug"]}.html">{e(s["name"])}
 x = between(x, 'sector links', f'  <nav class="wrap footer-sectors" aria-label="Sectors we supply">\n    <span>We supply</span>\n{links}\n  </nav>', '  <div class="wrap footer-base">')
 # Sample reviews are not real: keep them out of search snippets.
 x = x.replace('<section class="section section-paper" id="reviews" data-part="reviews">', '<section class="section section-paper" id="reviews" data-part="reviews" data-nosnippet>')
+
+def alt(img, fallback):
+    return e(ALTS.get(img.split('/')[-1].split('.')[0], fallback))
+
+def inner(text, el_id, new):
+    """Replace the contents of the element with this id (no nested element of the same tag)."""
+    pat = re.compile(rf'(<(\w+)[^>]*\bid="{el_id}"[^>]*>)(.*?)(</\2>)', re.S)
+    assert pat.search(text), el_id
+    return pat.sub(lambda m: m.group(1) + new + m.group(4), text, count=1)
+
+cards = '\n'.join(f"""    <article class="look">
+      <figure><img src="{e(u['image'])}" alt="{alt(u['image'], u['name'])}" width="800" height="800" loading="lazy"></figure>
+      <h3>{e(u['name'])}</h3>
+      <p>{e(u['desc'])}</p>
+      <ul class="spec">
+""" + ''.join(f"        <li><span>{e(s['k'])}</span>{e(s['v'])}</li>\n" for s in u.get('specs', [])) + """      </ul>
+    </article>""" for u in uniforms)
+x = between(x, 'uniform cards', cards, '<!-- no anchor -->')
+
+def linen_panel(i, rng):
+    rows_ = '\n'.join(f"""          <div class="row"><figure><img src="{e(l['image'])}" alt="{alt(l['image'], l['name'])}" width="800" height="800" loading="lazy"></figure><b>{e(l['name'])}</b><span>{e(l['fabric'])}</span><span>{e(l.get('sizes') or '')}</span></div>""" for l in linen if l['range'] == rng)
+    return f"""      <div class="linen-panel" role="tabpanel" id="lp-{rng}" aria-labelledby="lt-{rng}"{'' if i == 0 else ' hidden'}>
+        <div class="rows">
+{rows_}
+        </div>
+      </div>"""
+x = between(x, 'linen panels', '\n\n'.join(linen_panel(i, r) for i, r in enumerate(RANGES)), '<!-- no anchor -->')
+
+dl = lambda items: '\n' + ''.join(f"      <div data-reveal><dt>{e(i['k'])}</dt><dd>{e(i['v'])}</dd></div>\n" for i in items) + '    '
+x = inner(x, 'about-list', dl(site['about']))
+x = inner(x, 'facts', dl(site['facts']))
+x = inner(x, 'steps', '\n' + ''.join(f"      <li><h3>{e(s['k'])}</h3><p>{e(s['v'])}</p></li>\n" for s in site['steps']) + '    ')
+x = inner(x, 'hero-eyebrow', e(site['hero']['eyebrow']))
+x = inner(x, 'hero-lede', e(site['lede']))
+strip = ''.join(f'<span>{e(m)}</span><i></i>' for m in site['marquee'])
+x = inner(x, 'marquee-track', f'\n    {strip}\n    {strip}\n  ')
 x = fix_images(x)
 p.write_text(x)
 
@@ -315,7 +358,7 @@ def page(s):
 
 <section class="section section-navy">
   <div class="wrap">
-    <div class="section-head"><p class="eyebrow">Next step</p><h2>Tell us what you need.</h2><p>Send your quantities and deadline. We reply with a specification and a price. Based in {e(contact['address'])}, delivering all over the UAE.</p></div>
+    <div class="section-head"><p class="eyebrow">Next step</p><h2>Tell us what you need.</h2><p>Send your quantities and deadline. We reply with a specification and a price, and arrange shipment to wherever you need it in the UAE.</p></div>
     <div class="cta-row">
       <a class="btn btn-cream" href="./#quote">Request a quote <span class="arr" aria-hidden="true">→</span></a>
       <a class="btn btn-line" href="tel:{TEL}">Call {e(contact['phone1'])}</a>
@@ -349,7 +392,7 @@ for s in sectors:
 
 L = ['# Snapsup Apparel', '', f"> {site['lede']}", '',
      'Snapsup Apparel Trading LLC is a business-to-business supplier of custom staff uniforms and hotel, hospital and banquet linen.',
-     f"It is based in {contact['address']} and delivers all over the UAE. Orders are made to the buyer's sizes, colours and fabric specification.", '',
+     f"It supplies and delivers all over the UAE ({EMIRATES}); its office is in {contact['address']}. Orders are made to the buyer's sizes, colours and fabric specification.", '',
      '## Contact', f"- WhatsApp and phone: {contact['phone1']}", f"- Phone: {contact['phone2']}", f"- Email: {contact['email']}",
      f"- Address: {contact['address']}", f'- Website: {BASE}', '', '## Sectors served']
 L += [f"- [{s['name']}]({BASE}{PAGES[s['name']]['slug']}.html): {PAGES[s['name']]['desc']}" for s in sectors if s['name'] in PAGES]

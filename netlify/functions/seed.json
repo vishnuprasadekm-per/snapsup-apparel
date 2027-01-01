@@ -6,12 +6,12 @@
    "image": "assets/shirt.jpg",
    "specs": [
     {
-     "k": "Blend",
-     "v": "65/35 poly cotton"
+     "k": "Oxford",
+     "v": "65/35 P/C, 140 GSM, white or sky blue"
     },
     {
-     "k": "Weight",
-     "v": "115, 130 or 140 GSM"
+     "k": "Plain weave",
+     "v": "65/35 P/C, 115 or 130 GSM"
     },
     {
      "k": "Sizes",
@@ -26,6 +26,32 @@
    "hidden": false
   },
   "u02": {
+   "name": "Trousers",
+   "desc": "Formal trousers to pair with your shirts, in navy, black, white or your own colour.",
+   "image": "assets/trousers.jpg",
+   "specs": [
+    {
+     "k": "Made to",
+     "v": "Your colours and sizing"
+    }
+   ],
+   "order": 2,
+   "hidden": false
+  },
+  "u03": {
+   "name": "Hospitality and restaurant",
+   "desc": "Stylish, practical uniforms for front office, service and housekeeping teams.",
+   "image": "assets/waiter.jpg",
+   "specs": [
+    {
+     "k": "Made to",
+     "v": "Your brand colours, roles and sizing"
+    }
+   ],
+   "order": 3,
+   "hidden": false
+  },
+  "u04": {
    "name": "Chef jackets",
    "desc": "Half or full sleeve, with or without piping.",
    "image": "assets/chef.jpg",
@@ -43,38 +69,63 @@
      "v": "S to 6XL"
     }
    ],
-   "order": 2,
+   "order": 4,
    "hidden": false
   },
-  "u03": {
-   "name": "Healthcare",
-   "desc": "Scrub suits and lab coats in men's and women's cuts.",
+  "u05": {
+   "name": "Scrub suits",
+   "desc": "Comfortable, hygienic scrubs for healthcare teams.",
    "image": "assets/scrubs.jpg",
    "specs": [
     {
-     "k": "Scrubs",
-     "v": "65/35 P/C, 165 GSM, 12 colours"
+     "k": "Blend",
+     "v": "65/35 P/C"
     },
     {
-     "k": "Lab coats",
-     "v": "65/35 P/C at 165 GSM or 100% polyester at 180 GSM"
+     "k": "Weight",
+     "v": "165 GSM"
     },
     {
      "k": "Sizes",
      "v": "S to 6XL"
+    },
+    {
+     "k": "Colours",
+     "v": "12"
     }
    ],
-   "order": 3,
+   "order": 5,
    "hidden": false
   },
-  "u04": {
+  "u06": {
+   "name": "Lab coats",
+   "desc": "Men's and women's styles in two fabrics.",
+   "image": "assets/labcoat.jpg",
+   "specs": [
+    {
+     "k": "Fabrics",
+     "v": "100% polyester at 180 GSM, or 65/35 P/C at 165 GSM"
+    },
+    {
+     "k": "Sizes",
+     "v": "S to 6XL"
+    },
+    {
+     "k": "Colour",
+     "v": "White"
+    }
+   ],
+   "order": 6,
+   "hidden": false
+  },
+  "u07": {
    "name": "Security",
    "desc": "Double pocket shirts with flaps.",
    "image": "assets/security.jpg",
    "specs": [
     {
      "k": "Blend",
-     "v": "65/35 poly cotton"
+     "v": "65/35 P/C"
     },
     {
      "k": "Weight",
@@ -89,12 +140,12 @@
      "v": "White, sky blue, light grey"
     }
    ],
-   "order": 4,
+   "order": 7,
    "hidden": false
   },
-  "u05": {
+  "u08": {
    "name": "Coveralls and workwear",
-   "desc": "Durable, protective workwear for industrial and facilities teams.",
+   "desc": "Durable, protective boiler suits and workwear for industrial and facilities teams.",
    "image": "assets/workwear.jpg",
    "specs": [
     {
@@ -102,10 +153,10 @@
      "v": "Your site colours and sizing"
     }
    ],
-   "order": 5,
+   "order": 8,
    "hidden": false
   },
-  "u06": {
+  "u09": {
    "name": "Polo and T-shirts",
    "desc": "Jersey polo or round neck for service, retail and events teams.",
    "image": "assets/polo.jpg",
@@ -123,17 +174,17 @@
      "v": "5"
     }
    ],
-   "order": 6,
+   "order": 9,
    "hidden": false
   },
-  "u07": {
-   "name": "Jeans and trousers",
-   "desc": "Basic five pocket jeans and formal trousers.",
+  "u10": {
+   "name": "Jeans",
+   "desc": "Basic five pocket jeans.",
    "image": "assets/denim.jpg",
    "specs": [
     {
-     "k": "Denim",
-     "v": "100% cotton"
+     "k": "Fabric",
+     "v": "100% cotton denim"
     },
     {
      "k": "Sizes",
@@ -144,12 +195,12 @@
      "v": "Black, dark indigo, light indigo"
     }
    ],
-   "order": 7,
+   "order": 10,
    "hidden": false
   },
-  "u08": {
-   "name": "School and sports",
-   "desc": "School and institutional uniforms, and custom team kits.",
+  "u11": {
+   "name": "School and institutional",
+   "desc": "Uniforms that build unity and a sense of belonging among students.",
    "image": "assets/school.jpg",
    "specs": [
     {
@@ -157,7 +208,20 @@
      "v": "Your crest, colours and age groups"
     }
    ],
-   "order": 8,
+   "order": 11,
+   "hidden": false
+  },
+  "u12": {
+   "name": "Sports and team kits",
+   "desc": "Custom kits built for comfort and performance on the field.",
+   "image": "assets/sports.jpg",
+   "specs": [
+    {
+     "k": "Made to",
+     "v": "Your team colours, names and numbers"
+    }
+   ],
+   "order": 12,
    "hidden": false
   }
  },
@@ -165,7 +229,8 @@
   "l01": {
    "range": "bed",
    "name": "Bed sheets and duvet covers",
-   "fabric": "100% cotton in satin stripe, plain sateen or plain percale",
+   "image": "assets/bed.jpg",
+   "fabric": "Hotel approved 100% cotton in satin stripe, plain sateen or plain percale, in a choice of shades and designs",
    "sizes": "Made to your mattress sizes",
    "order": 1,
    "hidden": false
@@ -173,153 +238,190 @@
   "l02": {
    "range": "bed",
    "name": "Pillows",
-   "fabric": "Soft filled pillows, offered as a pillow menu in several sizes",
-   "sizes": "40\u00d760 \u00b7 45\u00d770 \u00b7 50\u00d770 \u00b7 50\u00d775 \u00b7 50\u00d790 cm",
+   "image": "assets/pillows.jpg",
+   "fabric": "Soft, full pillows with improved filling, offered as a pillow menu in several sizes and designs",
+   "sizes": "Junior 40×60 · Standard 45×70 · Queen 50×70 · King 50×75 · Super king 50×90 cm (16×24 to 20×36 in)",
    "order": 2,
    "hidden": false
   },
   "l03": {
    "range": "bed",
-   "name": "Pillow protectors",
-   "fabric": "Poly cotton quilted or terry, waterproof PU under layer, hidden zip, treated against dust mites. Washable to 60\u00b0C",
-   "sizes": "40\u00d760 \u00b7 45\u00d770 \u00b7 50\u00d770 \u00b7 50\u00d775 \u00b7 50\u00d790 cm",
+   "name": "Pillow covers",
+   "image": "assets/pillowcovers.jpg",
+   "fabric": "Made to match your bed sheets and duvet covers",
+   "sizes": "To fit every pillow size, junior to super king",
    "order": 3,
    "hidden": false
   },
   "l04": {
    "range": "bed",
-   "name": "Duvets",
-   "fabric": "Duck or goose down, or microgel and poly fibre fill",
-   "sizes": "King 230\u00d7270 \u00b7 Queen 210\u00d7230 \u00b7 Single 155\u00d7230 cm",
+   "name": "Pillow protectors",
+   "image": "assets/pillowprotector.jpg",
+   "fabric": "Poly cotton quilted or terry, waterproof PU under layer, hidden zip, treated against dust mites and microbes. Industrial wash to 60°C",
+   "sizes": "Junior 40×60 · Standard 45×70 · Queen 50×70 · King 50×75 · Super king 50×90 cm (16×24 to 20×36 in)",
    "order": 4,
    "hidden": false
   },
   "l05": {
    "range": "bed",
-   "name": "Mattress protectors",
-   "fabric": "Quilted top, waterproof PU under layer, 2 inch corner elastics. Washable to 50\u00b0C",
-   "sizes": "King 180\u00d7200 \u00b7 Queen 150\u00d7200 \u00b7 Single 120\u00d7200 cm",
+   "name": "Duvets",
+   "image": "assets/duvet.jpg",
+   "fabric": "Natural duck or goose down, or synthetic microgel and poly fibre fill",
+   "sizes": "King 230×270 · Queen 210×230 · Single 155×230 cm (90×105 · 85×90 · 60×90 in)",
    "order": 5,
    "hidden": false
   },
   "l06": {
    "range": "bed",
-   "name": "Latex",
-   "fabric": "Latex pillows and mattresses",
-   "sizes": "On request",
+   "name": "Mattress protectors",
+   "image": "assets/mattressprotector.jpg",
+   "fabric": "Quilted top, 100% waterproof PU under layer, extra wide 2 inch elastics on all four corners. Machine washable to 50°C",
+   "sizes": "King 180×200 · Queen 150×200 · Single 120×200 cm (72×78 · 60×78 · 48×78 in)",
    "order": 6,
    "hidden": false
   },
   "l07": {
-   "range": "bath",
-   "name": "Bath towels",
-   "fabric": "650 GSM combed or ring spun cotton. Plain, dobby or jacquard",
-   "sizes": "76\u00d7150 \u00b7 70\u00d7140 cm",
+   "range": "bed",
+   "name": "Latex pillows and mattresses",
+   "image": "assets/latex.jpg",
+   "fabric": "Latex pillows and latex mattresses",
+   "sizes": "On request",
    "order": 7,
    "hidden": false
   },
   "l08": {
    "range": "bath",
-   "name": "Hand towels",
+   "name": "Bath towels",
+   "image": "assets/towels.jpg",
    "fabric": "650 GSM combed or ring spun cotton. Plain, dobby or jacquard",
-   "sizes": "50\u00d7100 \u00b7 50\u00d775 \u00b7 40\u00d770 cm",
+   "sizes": "76×150 cm (30×60 in) · 70×140 cm (27×54 in)",
    "order": 8,
    "hidden": false
   },
   "l09": {
    "range": "bath",
-   "name": "Face towels",
-   "fabric": "550 GSM combed or ring spun cotton. Plain, dobby or jacquard",
-   "sizes": "33\u00d733 \u00b7 30\u00d730 cm",
+   "name": "Hand towels",
+   "image": "assets/handtowel.jpg",
+   "fabric": "650 GSM combed or ring spun cotton. Plain, dobby or jacquard",
+   "sizes": "50×100 cm (20×40 in) · 50×75 cm (20×30 in) · 40×70 cm (16×27 in)",
    "order": 9,
    "hidden": false
   },
   "l10": {
    "range": "bath",
-   "name": "Bath mats",
-   "fabric": "950 to 1100 GSM cotton. Plain, picture frame or jacquard",
-   "sizes": "50\u00d775 \u00b7 50\u00d790 cm",
+   "name": "Face towels",
+   "image": "assets/facetowel.jpg",
+   "fabric": "550 GSM combed or ring spun cotton. Plain, dobby or jacquard",
+   "sizes": "33×33 cm (12×12 in) · 30×30 cm (10×10 in)",
    "order": 10,
    "hidden": false
   },
   "l11": {
    "range": "bath",
-   "name": "Pool towels",
-   "fabric": "500 to 550 GSM ring spun cotton in a range of colours",
-   "sizes": "100\u00d7150 \u00b7 90\u00d7180 cm",
+   "name": "Bath mats",
+   "image": "assets/bathmat.jpg",
+   "fabric": "950 to 1100 GSM combed or ring spun cotton. Plain, picture frame or jacquard",
+   "sizes": "50×75 cm (20×30 in) · 50×90 cm (20×36 in)",
    "order": 11,
    "hidden": false
   },
   "l12": {
    "range": "bath",
-   "name": "Bath robes",
-   "fabric": "100% cotton microwaffle, or terry at 400 to 500 GSM. Kimono or shawl collar",
-   "sizes": "S \u00b7 M \u00b7 L \u00b7 XL",
+   "name": "Pool towels",
+   "image": "assets/pooltowel.jpg",
+   "fabric": "500 to 550 GSM ring spun cotton, plain, in a range of colours",
+   "sizes": "100×150 cm (40×60 in) · 90×180 cm (36×72 in)",
    "order": 12,
    "hidden": false
   },
   "l13": {
-   "range": "banquet",
-   "name": "Napkins",
-   "fabric": "100% cotton, white or damask with satin band. Washable at 60\u00b0C",
-   "sizes": "50\u00d750 \u00b7 55\u00d755 cm",
+   "range": "bath",
+   "name": "Bath robes, microwaffle",
+   "image": "assets/robes.jpg",
+   "fabric": "100% cotton microwaffle. Kimono or shawl collar",
+   "sizes": "S · M · L · XL",
    "order": 13,
    "hidden": false
   },
   "l14": {
-   "range": "banquet",
-   "name": "Table cloths, cotton",
-   "fabric": "100% cotton, plain or damask",
-   "sizes": "Custom made",
+   "range": "bath",
+   "name": "Bath robes, terry",
+   "image": "assets/terryrobe.jpg",
+   "fabric": "400 to 500 GSM combed or ring spun cotton terry. Kimono or shawl collar",
+   "sizes": "S · M · L · XL",
    "order": 14,
    "hidden": false
   },
   "l15": {
    "range": "banquet",
-   "name": "Table cloths, polyester",
-   "fabric": "Stain resistant 100% spun polyester, 200 to 240 GSM, in colours and prints",
-   "sizes": "Custom made",
+   "name": "Napkins",
+   "image": "assets/napkins.jpg",
+   "fabric": "100% cotton, in white or cotton damask with embossed prints and satin band. Machine wash at 60°C, tumble dry medium, hot iron",
+   "sizes": "50×50 · 55×55 cm",
    "order": 15,
    "hidden": false
   },
   "l16": {
    "range": "banquet",
-   "name": "Slip cloths",
-   "fabric": "To match your table linen",
+   "name": "Table cloths, cotton",
+   "image": "assets/banquet.jpg",
+   "fabric": "100% cotton, plain or damask print",
    "sizes": "Custom made",
    "order": 16,
    "hidden": false
   },
   "l17": {
    "range": "banquet",
-   "name": "Chair covers",
-   "fabric": "Stretch lycra spandex, 200 to 220 GSM, with four reinforced foot pockets",
+   "name": "Table cloths, polyester",
+   "image": "assets/tablecloth.jpg",
+   "fabric": "Stain resistant 100% spun polyester, 200 to 240 GSM, in colours and prints",
    "sizes": "Custom made",
    "order": 17,
    "hidden": false
   },
   "l18": {
-   "range": "hospital",
-   "name": "Cellular thermal blankets",
-   "fabric": "100% cotton cellular weave with bound edges, in a choice of colours. Machine wash and tumble dry",
-   "sizes": "Single, or custom made",
+   "range": "banquet",
+   "name": "Slip cloths",
+   "image": "assets/slipcloth.jpg",
+   "fabric": "Made to match your table linen",
+   "sizes": "Custom made",
    "order": 18,
    "hidden": false
   },
   "l19": {
-   "range": "hospital",
-   "name": "Flat and top sheets",
-   "fabric": "50/50 poly cotton percale, TC 180 to 300, suitable for heavy industrial laundry",
-   "sizes": "Single 178\u00d7274 cm, or custom made",
+   "range": "banquet",
+   "name": "Chair covers",
+   "image": "assets/chaircover.jpg",
+   "fabric": "Stretch lycra spandex, 200 to 220 GSM, with four reinforced elasticated foot pockets",
+   "sizes": "Custom made",
    "order": 19,
    "hidden": false
   },
   "l20": {
    "range": "hospital",
-   "name": "Pillow and mattress protectors",
-   "fabric": "Waterproof PU under layer, washable to 60\u00b0C and 50\u00b0C",
-   "sizes": "See bed linen sizes",
+   "name": "Cellular thermal blankets",
+   "image": "assets/blanket.jpg",
+   "fabric": "100% cotton cellular weave for insulation and breathability, bound edges, in a choice of colours. Machine wash and tumble dry",
+   "sizes": "Single, or custom made",
    "order": 20,
+   "hidden": false
+  },
+  "l21": {
+   "range": "hospital",
+   "name": "Flat and top sheets",
+   "image": "assets/flatsheet.jpg",
+   "fabric": "50/50 poly cotton percale, TC 180 to 300, suitable for heavy industrial laundry. Colours on request",
+   "sizes": "Single 178×274 cm (70×109 in), or custom made",
+   "order": 21,
+   "hidden": false
+  },
+  "l22": {
+   "range": "hospital",
+   "name": "Pillow and mattress protectors",
+   "image": "assets/ward.jpg",
+   "fabric": "Waterproof PU under layer, washable to 60°C and 50°C",
+   "sizes": "See bed linen sizes",
+   "order": 22,
    "hidden": false
   }
  },
@@ -330,16 +432,18 @@
    "image": "assets/bellhop.jpg",
    "staff": [
     "Front office and corporate shirts with trousers",
+    "Hospitality uniforms for service and housekeeping",
     "Chef jackets, 210 GSM, S to 6XL",
-    "Polo and T-shirts for housekeeping and service",
+    "Polo and T-shirts",
     "Security shirts with double flap pockets"
    ],
    "rooms": [
-    "Bed sheets and duvet covers in satin stripe, sateen or percale",
+    "Bed sheets, duvet covers and pillow covers in satin stripe, sateen or percale",
     "Pillows, duvets and protectors",
-    "Bath, hand and face towels at 550 to 650 GSM",
+    "Bath, hand and face towels at 550 to 650 GSM, and bath mats",
     "Bath robes in microwaffle or terry",
-    "Pool towels and banquet linen"
+    "Pool towels and banquet linen",
+    "Latex pillows and mattresses"
    ],
    "order": 1,
    "hidden": false
@@ -350,12 +454,13 @@
    "image": "assets/waiter.jpg",
    "staff": [
     "Chef jackets with or without piping",
-    "Service shirts and trousers",
+    "Restaurant service uniforms",
+    "Shirts and trousers",
     "Polo and T-shirts, 170 GSM cotton",
     "Jeans in black, dark indigo or light indigo"
    ],
    "rooms": [
-    "Cotton napkins, 50\u00d750 or 55\u00d755 cm",
+    "Cotton napkins, 50×50 or 55×55 cm",
     "Table cloths in cotton or stain resistant polyester",
     "Slip cloths made to size",
     "Stretch chair covers with reinforced foot pockets"
@@ -369,8 +474,8 @@
    "image": "assets/scrubs.jpg",
    "staff": [
     "Scrub suits, 165 GSM, in 12 colours",
-    "Lab coats in men's and women's cuts",
-    "Admin and reception shirts",
+    "Lab coats in men's and women's styles",
+    "Admin and reception shirts and trousers",
     "Security shirts"
    ],
    "rooms": [
@@ -421,7 +526,7 @@
    "roomsTitle": "If you run staff accommodation",
    "image": "assets/workwear.jpg",
    "staff": [
-    "Coveralls and protective workwear",
+    "Coveralls, boiler suits and protective workwear",
     "Polo and T-shirts",
     "Jeans and work trousers",
     "Security uniforms"
@@ -480,14 +585,14 @@
   "site": {
    "seeded": true,
    "hero": {
-    "eyebrow": "Uniforms and linen \u00b7 Dubai, UAE",
+    "eyebrow": "Uniforms and linen · Delivered across the UAE",
     "lines": [
      "One supplier",
      "for the staff",
      "*and* the rooms."
     ]
    },
-   "lede": "Snapsup Apparel supplies custom uniforms and hotel, hospital and banquet linen to businesses across the UAE. Every order is made to your sizes, your colours and your fabric specification.",
+   "lede": "Snapsup Apparel supplies custom uniforms and hotel, hospital and banquet linen to businesses in every emirate. Every order is made to your sizes, your colours and your fabric specification.",
    "statement": "We dress the people who greet your guests and the rooms they stay in. Uniforms cut for a full shift. Linen built for industrial laundering. One order, one delivery, one team to call.",
    "marquee": [
     "Corporate shirts",
@@ -497,7 +602,11 @@
     "Scrub suits",
     "Bath robes",
     "Coveralls",
-    "Table linen"
+    "Table linen",
+    "Lab coats",
+    "Pillows",
+    "Sports kits",
+    "Chair covers"
    ],
    "steps": [
     {
@@ -518,7 +627,7 @@
     },
     {
      "k": "Delivery",
-     "v": "We deliver to your site anywhere in the UAE, on the agreed date."
+     "v": "We arrange shipment to wherever you need it in the UAE, on the agreed date."
     }
    ],
    "contact": {
@@ -543,7 +652,21 @@
     },
     {
      "k": "Delivery",
-     "v": "All over the UAE."
+     "v": "All over the UAE. Tell us where the shipment is needed and we arrange it."
+    }
+   ],
+   "about": [
+    {
+     "k": "Who we are",
+     "v": "Snapsup Apparel Trading LLC provides customised uniforms and hotel linen, tailored to the needs of each client and backed by experience across the apparel and textile industry."
+    },
+    {
+     "k": "Our vision",
+     "v": "To be the leading provider of customised uniform solutions and hotel linens, recognised for our commitment to quality, innovation and customer satisfaction."
+    },
+    {
+     "k": "Our mission",
+     "v": "To supply businesses with high quality, customised uniforms and hotel linens that enhance their brand identity, ensure comfort and stay durable, with exceptional customer service and competitive pricing."
     }
    ]
   }
