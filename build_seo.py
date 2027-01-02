@@ -36,6 +36,8 @@ PAGES = {
         desc='Hotel staff uniforms and hotel linen from one UAE supplier: front office shirts, chef jackets, bed sheets, 650 GSM towels and bath robes, made to your specification.',
         intro='Snapsup Apparel supplies hotels and resorts across the UAE with both staff uniforms and room linen. The same team that dresses your front office, kitchen, housekeeping and security also fits out your beds, bathrooms, pool and banquet hall, so one order covers the property.',
         uniforms=['Corporate shirts', 'Trousers', 'Hospitality and restaurant', 'Chef jackets', 'Polo and T-shirts', 'Security'], ranges=['bed', 'bath', 'banquet'],
+        more=[],
+        faq_more=[],
         faq=[('What GSM are your hotel towels?', 'Bath and hand towels are 650 GSM combed or ring spun cotton, face towels are 550 GSM, pool towels are 500 to 550 GSM and bath mats are 950 to 1100 GSM.'),
              ('Can one order cover hotel uniforms and hotel linen?', 'Yes. Snapsup supplies staff uniforms and bed, bath and banquet linen together, quoted as one order and delivered anywhere in the UAE.')]),
     'Restaurants and banqueting': dict(
@@ -44,6 +46,8 @@ PAGES = {
         desc='Chef jackets, service uniforms, napkins, table cloths and chair covers for restaurants, caterers and banquet halls across the UAE. Made to your sizes and colours.',
         intro='Snapsup Apparel supplies restaurants, caterers and banqueting teams across the UAE. We make chef jackets and service uniforms for the team, and napkins, table cloths, slip cloths and chair covers for the tables, to your sizes and colours.',
         uniforms=['Chef jackets', 'Hospitality and restaurant', 'Corporate shirts', 'Trousers', 'Polo and T-shirts', 'Jeans'], ranges=['banquet'],
+        more=[('Kitchen', 'Chef jackets in a 210 GSM poly cotton or cotton poly blend, half or full sleeve, with or without piping, in sizes S to 6XL so the whole brigade is covered from one order.'), ('Front of house', 'Service uniforms, shirts and trousers made to your brand colours and roles, with polo and T-shirts in 170 GSM cotton and five pocket jeans for casual concepts.'), ('Tables and banquet hall', 'Cotton napkins, cotton or stain resistant polyester table cloths, slip cloths to match and stretch chair covers, so the room and the team arrive as one set.')],
+        faq_more=[('Do you supply chair covers for banquet halls?', 'Yes. Chair covers are stretch lycra spandex at 200 to 220 GSM with four reinforced elasticated foot pockets, custom made to your chairs.'), ('How should banquet napkins be washed?', 'Cotton napkins can be machine washed at 60°C, tumble dried on medium and ironed hot.'), ('Can you supply uniforms for caterers and cloud kitchens?', 'Yes. Chef jackets, polo and T-shirts and service uniforms are made to your sizes and colours for restaurants, caterers and banqueting teams anywhere in the UAE.')],
         faq=[('What sizes do your chef jackets come in?', 'Chef jackets are 210 GSM in a 65/35 poly cotton or 60/40 cotton poly blend, in sizes S to 6XL, half or full sleeve, with or without piping.'),
              ('What table linen do you supply?', 'Cotton napkins in 50×50 or 55×55 cm, table cloths in 100% cotton or stain resistant spun polyester at 200 to 240 GSM, slip cloths to match, and stretch chair covers with reinforced foot pockets.')]),
     'Hospitals and clinics': dict(
@@ -52,6 +56,8 @@ PAGES = {
         desc='Scrub suits in 12 colours, lab coats and hospital linen for hospitals and clinics across the UAE: thermal blankets, flat sheets and waterproof protectors.',
         intro='Snapsup Apparel supplies hospitals and clinics across the UAE with scrub suits, lab coats and uniforms for admin, reception and security teams, together with ward linen built for heavy industrial laundering.',
         uniforms=['Scrub suits', 'Lab coats', 'Corporate shirts', 'Trousers', 'Security'], ranges=['hospital'],
+        more=[('Clinical teams', 'Scrub suits in 65/35 poly cotton at 165 GSM, in 12 colours and sizes S to 6XL, so departments can be told apart by colour.'), ('Doctors and laboratories', "White lab coats in men's and women's styles, in 100% polyester at 180 GSM or 65/35 poly cotton at 165 GSM, sizes S to 6XL."), ('Wards and patient rooms', 'Cotton cellular thermal blankets, poly cotton flat and top sheets at thread counts from 180 to 300, and waterproof pillow and mattress protectors.'), ('Front desk and security', 'Shirts and trousers for admin and reception, and double pocket security shirts in sizes 36 to 46.')],
+        faq_more=[('How many colours do scrub suits come in?', 'Scrub suits are available in 12 colours, in sizes S to 6XL.'), ('What are hospital thermal blankets made of?', 'They are 100% cotton in a cellular weave for insulation and breathability, with bound edges, in a choice of colours. They can be machine washed and tumble dried.'), ('What size are hospital flat sheets?', 'The single size is 178×274 cm (70×109 in). Other sizes are custom made, and colours are available on request.')],
         faq=[('What fabric are your scrub suits?', 'Scrub suits are 65/35 poly cotton at 165 GSM in 12 colours, sizes S to 6XL. Lab coats are 65/35 poly cotton at 165 GSM or 100% polyester at 180 GSM, in men\'s and women\'s cuts.'),
              ('Is your hospital linen suitable for industrial laundry?', 'Yes. Flat and top sheets are 50/50 poly cotton percale at thread counts from 180 to 300, made for heavy industrial laundry. Protectors have a waterproof PU under layer.')]),
     'Corporate offices': dict(
@@ -60,6 +66,8 @@ PAGES = {
         desc='Corporate shirts, formal trousers and polo shirts for office, retail and field teams across the UAE. Oxford and plain weave, made to your sizes and colours.',
         intro='Snapsup Apparel supplies corporate uniforms to offices, retail and field teams across the UAE: Oxford and plain weave shirts, formal trousers and polo shirts, made to your sizes and colours.',
         uniforms=['Corporate shirts', 'Trousers', 'Polo and T-shirts'], ranges=[],
+        more=[('Office and front desk', 'Oxford shirts at 140 GSM in white or sky blue, and plain weave shirts at 115 or 130 GSM in white, sky blue, light grey or black. Full or half sleeve, sizes 36 to 46.'), ('Trousers', 'Formal trousers to pair with your shirts, in navy, black, white or your own colour, made to your sizing.'), ('Retail, events and field teams', 'Jersey polo shirts and round neck T-shirts in 100% cotton at 170 GSM, sizes S to XXL, in five colours.'), ('Your brand', 'Uniforms are made to represent your brand. We agree fabric, weight, colour, style and sizing with you before production starts.')],
+        faq_more=[('What is the difference between your Oxford and plain weave shirts?', 'Oxford shirts are 140 GSM and come in white or sky blue. Plain weave shirts are lighter, at 115 or 130 GSM, and come in white, sky blue, light grey or black. Both are a 65/35 poly cotton blend.'), ('What sizes do corporate shirts come in?', 'Shirts are made in sizes 36 to 46, in full or half sleeve.'), ('Do you supply polo shirts for staff events?', 'Yes. Polo and round neck T-shirts are 100% cotton jersey at 170 GSM, in sizes S to XXL and five colours.'), ('Can we order shirts and trousers together?', 'Yes. Shirts, trousers and polo shirts can be quoted as one order and delivered together anywhere in the UAE.')],
         faq=[('What corporate shirt fabrics do you offer?', 'Oxford and plain weave shirts in a 65/35 poly cotton blend at 115, 130 or 140 GSM, in sizes 36 to 46, full or half sleeve, in white, sky blue, light grey or black.')]),
     'Schools': dict(
         slug='school-uniforms-uae', h1='School uniform and sports kit supplier in the UAE',
@@ -67,6 +75,8 @@ PAGES = {
         desc='School and institutional uniforms, sports and team kits and PE polo shirts for schools across the UAE, made to your crest, colours and age groups.',
         intro='Snapsup Apparel supplies schools and institutions across the UAE with uniforms, sports and team kits and PE wear, made to your crest, colours and age groups, plus uniforms for security and support staff.',
         uniforms=['School and institutional', 'Sports and team kits', 'Polo and T-shirts', 'Security'], ranges=[],
+        more=[('School uniforms', 'School and institutional uniforms made to your crest, colours and age groups, designed to build unity and a sense of belonging among students.'), ('Sports and team kits', 'Custom kits for school teams and clubs, built for comfort and performance on the field, in your team colours with names and numbers.'), ('PE and house wear', 'Polo and round neck T-shirts in 100% cotton jersey at 170 GSM, sizes S to XXL.'), ('Support staff', 'Uniforms for security and support staff, including double pocket security shirts in sizes 36 to 46.'), ('Boarding houses and clinics', 'Bed linen, protectors and towels for boarding houses and school clinics, from the same supplier.')],
+        faq_more=[('Do you make sports kits with names and numbers?', 'Yes. Sports and team kits are made to your team colours, with names and numbers.'), ('Can you cover every age group in one order?', 'Yes. School uniforms are made to your age groups. Send the list of sizes and quantities and we confirm the details with your quote.'), ('Do you supply PE T-shirts?', 'Yes. Polo and round neck T-shirts are 100% cotton jersey at 170 GSM, in sizes S to XXL.'), ('Do you supply uniforms for school security and support staff?', 'Yes. Security shirts and support staff uniforms can be added to the same order as the student uniforms.')],
         faq=[('Can school uniforms be made in our colours and crest?', 'Yes. School and institutional uniforms and team kits are made to your crest, colours and age groups. Send your requirement and we confirm the details with your quote.')]),
     'Industrial and facilities': dict(
         slug='workwear-coveralls-uae', h1='Workwear and coverall supplier in the UAE',
@@ -74,6 +84,8 @@ PAGES = {
         desc='Coveralls, protective workwear, work trousers and security uniforms for industrial and facilities teams across the UAE, made to your site colours and sizing.',
         intro='Snapsup Apparel supplies industrial and facilities management teams across the UAE with coveralls, protective workwear, polo shirts, work trousers and security uniforms, made to your site colours and sizing.',
         uniforms=['Coveralls and workwear', 'Security', 'Polo and T-shirts', 'Jeans', 'Trousers'], ranges=[],
+        more=[('Coveralls and boiler suits', 'Durable, protective coveralls and workwear for industrial and facilities teams, made to your site colours and sizing.'), ('Security teams', 'Double pocket shirts with flaps in 65/35 poly cotton at 115 or 130 GSM, sizes 36 to 46, in white, sky blue or light grey.'), ('Work trousers and jeans', 'Trousers made to your colours and sizing, and five pocket jeans in 100% cotton denim, sizes 28 to 42, in black, dark indigo or light indigo.'), ('Polo and T-shirts', '100% cotton jersey at 170 GSM, sizes S to XXL, in five colours, for site, cleaning and maintenance teams.'), ('Staff accommodation', 'Poly cotton sheets built for heavy laundry, with pillows, protectors and towels, if you also run accommodation for your workforce.')],
+        faq_more=[('What colours do security shirts come in?', 'Security shirts come in white, sky blue or light grey, in sizes 36 to 46, with double flap pockets.'), ('Do you supply jeans for site teams?', 'Yes. Five pocket jeans in 100% cotton denim, sizes 28 to 42, in black, dark indigo or light indigo.'), ('Can you supply facilities management companies with several sites?', "Yes. Orders are made to each site's colours and sizing, and we arrange shipment to wherever it is needed in the UAE."), ('Do you supply linen for labour accommodation?', 'Yes. Poly cotton sheets made for heavy industrial laundry, pillows, protectors and towels can be added to a uniform order.')],
         faq=[('Can coveralls be made in our company colours?', 'Yes. Coveralls and workwear are made to your site colours and sizing. Send your requirement and we confirm fabric and details with your quote.')]),
 }
 
@@ -269,7 +281,7 @@ def page(s):
     url = BASE + pg['slug'] + '.html'
     wa = 'https://wa.me/' + contact['whatsapp'] + '?text=' + re.sub(r' ', '%20', f"Hello Snapsup, I would like a quote for {s['name'].lower()}.")
     us = [u for n in pg['uniforms'] for u in uniforms if u['name'] == n]
-    faqs = pg['faq'] + [FAQ[5], FAQ[6], FAQ[1]]
+    faqs = pg['faq'] + pg['faq_more'] + [FAQ[5], FAQ[6], FAQ[1], FAQ[7]]
     graph = [
         {'@type': 'Service', '@id': url + '#service', 'name': pg['h1'], 'description': pg['desc'], 'serviceType': 'Uniform and linen supply',
          'provider': {'@type': 'LocalBusiness', '@id': BASE + '#business', 'name': 'Snapsup Apparel', 'url': BASE, 'telephone': TEL,
@@ -289,6 +301,30 @@ def page(s):
   <div class="wrap">
     <div class="section-head"><p class="eyebrow">Linen specifications</p><h2>{e(s['roomsTitle'])}, by the numbers.</h2></div>
 {chr(10).join(linen_table(r) for r in pg['ranges'])}
+  </div>
+</section>'''
+    dl = lambda items: ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in items)
+    more_block = ''
+    if pg['more']:
+        more_block = f'''
+<section class="section">
+  <div class="wrap why-grid">
+    <div class="section-head"><p class="eyebrow">{e(s['name'])}</p><h2>What we make for each team.</h2><p>Each item is made to your sizes, colours and fabric specification.</p></div>
+    <dl class="promises">{dl(pg['more'])}</dl>
+  </div>
+</section>'''
+    order_block = f'''
+<section class="section section-navy">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">How an order works</p><h2>From first brief to delivery.</h2></div>
+    <ol class="steps">{''.join(f"<li><h3>{e(i['k'])}</h3><p>{e(i['v'])}</p></li>" for i in site['steps'])}</ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap why-grid">
+    <div class="section-head"><p class="eyebrow">Before you order</p><h2>Minimums, lead time, samples and delivery.</h2></div>
+    <dl class="promises">{dl((i['k'], i['v']) for i in site['facts'])}</dl>
   </div>
 </section>'''
     others = '\n'.join(f'      <a href="{PAGES[o["name"]]["slug"]}.html">{e(o["name"])}</a>' for o in sectors if o['name'] in PAGES and o is not s)
@@ -348,7 +384,7 @@ def page(s):
     </div>
   </div>
 </section>
-{linen_block}
+{linen_block}{more_block}{order_block}
 <section class="section section-paper">
   <div class="wrap why-grid">
     <div class="section-head"><p class="eyebrow">Questions</p><h2>Quick answers.</h2></div>

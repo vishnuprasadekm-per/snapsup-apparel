@@ -134,6 +134,11 @@ button { font-family: inherit; }
 .hero h1 .line:nth-child(2) > span { animation-delay: 0.1s; }
 .hero h1 .line:nth-child(3) > span { animation-delay: 0.2s; }
 .hero h1 em { color: var(--sky); }
+#hero-title { display: block; }
+.hero-key { display: block; margin-top: 1.1rem; font: 500 clamp(1rem, 1.5vw, 1.2rem)/1.4 var(--font-body); letter-spacing: 0.01em; color: var(--sand); }
+/* Sector pages: numbered steps on a light or navy band */
+.subpage .steps { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--sea); }
+@media (max-width: 900px) { .subpage .steps { grid-template-columns: minmax(0, 1fr); border-top: 0; } .subpage .steps li { padding: 22px 0 0; } .subpage .steps li::after { display: none; } }
 @keyframes lift { from { transform: translateY(105%); } to { transform: none; } }
 
 .hero-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 32px; align-items: end; }
